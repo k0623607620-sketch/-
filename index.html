@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โทษของบุหรี่ไฟฟ้า - โปสเตอร์ A4</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Mitr:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .poster-container {
+      width: 100%;
+      max-width: 842px;
+      aspect-ratio: 1.414;
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    
+    /* Header Section */
+    .poster-header {
+      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 50%, #880e4f 100%);
+      padding: 35px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .poster-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://picsum.photos/seed/vape-smoke/842/300.jpg') center/cover;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .header-icon {
+      font-size: 3.5rem;
+      color: #ffeb3b;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+      filter: drop-shadow(0 5px 15px rgba(255, 235, 59, 0.3));
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .poster-title {
+      font-family: 'Prompt', sans-serif;
+      color: white;
+      font-size: 3rem;
+      font-weight: 900;
+      text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+      margin-bottom: 15px;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .poster-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #ffeb3b, transparent);
+      border-radius: 50%;
+    }
+    
+    .poster-subtitle {
+      font-family: 'Mitr', sans-serif;
+      color: #ffeb3b;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+      animation: subtitleGlow 3s infinite alternate;
+    }
+    
+    @keyframes subtitleGlow {
+      0% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7); }
+      100% { text-shadow: 3px 3px 15px rgba(255, 235, 59, 0.7); }
+    }
+    
+    /* Main Content */
+    .poster-body {
+      padding: 30px;
+      background: white;
+      position: relative;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+    
+    .poster-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(180deg, transparent 0%, #d32f2f 20%, #d32f2f 80%, transparent 100%);
+      opacity: 0.3;
+    }
+    
+    /* Section Styles */
+    .section {
+      position: relative;
+      margin-bottom: 25px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 12px;
+      background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+      border-radius: 12px;
+      border-left: 4px solid #d32f2f;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .section-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+      border-radius: 0 12px 0 50%;
+    }
+    
+    .section-icon {
+      font-size: 2rem;
+      color: #d32f2f;
+      margin-right: 15px;
+      background: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 15px rgba(211, 47, 47, 0.2);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .section-icon::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, transparent 70%);
+      animation: iconPulse 3s infinite;
+    }
+    
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.1); opacity: 0.3; }
+    }
+    
+    .section-title-container {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .section-number {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #d32f2f;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .section-number::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #d32f2f;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: blink 2s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    
+    .section-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #d32f2f;
+      line-height: 1.2;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #d32f2f 0%, transparent 100%);
+    }
+    
+    /* Content Cards */
+    .content-card {
+      background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 3px solid #d32f2f;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .content-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, #d32f2f 0%, #ff5722 100%);
+    }
+    
+    .content-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 6px 20px rgba(211, 47, 47, 0.15);
+      background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+    }
+    
+    .card-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #d32f2f;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    
+    .card-title i {
+      margin-right: 8px;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #d32f2f 0%, #ff5722 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-content {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #333;
+    }
+    
+    .card-content ul {
+      padding-left: 15px;
+      margin: 0;
+    }
+    
+    .card-content li {
+      margin-bottom: 4px;
+      position: relative;
+      padding-left: 3px;
+    }
+    
+    .card-content li::before {
+      content: '•';
+      color: #d32f2f;
+      font-weight: bold;
+      position: absolute;
+      left: -12px;
+    }
+    
+    /* Chemical Grid */
+    .chemical-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+    
+    .chemical-card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 2px solid #ffebee;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .chemical-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #d32f2f 0%, #ff5722 100%);
+    }
+    
+    .chemical-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(211, 47, 47, 0.2);
+      border-color: #d32f2f;
+    }
+    
+    .chemical-icon {
+      font-size: 2rem;
+      color: #d32f2f;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, rgba(255, 87, 34, 0.1) 100%);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    
+    .chemical-name {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #d32f2f;
+      margin-bottom: 6px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .chemical-name::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, #d32f2f 0%, transparent 100%);
+    }
+    
+    .chemical-desc {
+      font-size: 0.75rem;
+      color: #666;
+      line-height: 1.3;
+    }
+    
+    /* Steps Section */
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+    
+    .step-card {
+      background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+      color: white;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: shimmer 3s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(76, 175, 80, 0.3);
+    }
+    
+    .step-number {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffc107;
+      color: #333;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 8px rgba(255, 193, 7, 0.3);
+      font-family: 'Prompt', sans-serif;
+    }
+    
+    .step-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .step-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .step-desc {
+      font-size: 0.75rem;
+      opacity: 0.95;
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Warning Banner */
+    .warning-banner {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      margin: 15px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .warning-banner::before {
+      content: '⚠️';
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.08;
+      top: -30px;
+      right: 30px;
+      transform: rotate(15deg);
+    }
+    
+    .warning-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .warning-text {
+      font-family: 'Mitr', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Footer */
+    .poster-footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .poster-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #d32f2f 0%, #ff5722 50%, #d32f2f 100%);
+    }
+    
+    .footer-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ff5722;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .footer-title::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #ff5722 0%, transparent 100%);
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-family: 'Prompt', sans-serif;
+    }
+    
+    .contact-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+    
+    .contact-item i {
+      color: #ff5722;
+      font-size: 1rem;
+    }
+    
+    /* Decorative Elements */
+    .decoration-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, rgba(255, 87, 34, 0.1) 100%);
+      pointer-events: none;
+    }
+    
+    .circle-1 {
+      width: 150px;
+      height: 150px;
+      top: -75px;
+      right: -40px;
+    }
+    
+    .circle-2 {
+      width: 120px;
+      height: 120px;
+      bottom: -60px;
+      left: -40px;
+    }
+    
+    .circle-3 {
+      width: 80px;
+      height: 80px;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .poster-body {
+        grid-template-columns: 1fr;
+      }
+      
+      .poster-body::before {
+        display: none;
+      }
+      
+      .chemical-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .steps-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .warning-banner {
+        grid-column: span 1;
+      }
+      
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .poster-title {
+        font-size: 2rem;
+      }
+      
+      .poster-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .section-title {
+        font-size: 1.2rem;
+      }
+      
+      .section-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster-container">
+    <!-- Header Section -->
+    <div class="poster-header">
+      <div class="header-content">
+        <div class="header-icon">
+          <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h1 class="poster-title">โทษของบุหรี่ไฟฟ้า</h1>
+        <p class="poster-subtitle">ความจริงที่ต้องรู้ก่อนสายเกิน</p>
+      </div>
+      <div class="decoration-circle circle-1"></div>
+      <div class="decoration-circle circle-2"></div>
+    </div>
+    
+    <!-- Body Section -->
+    <div class="poster-body">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Section 1: โทษของบุหรี่ไฟฟ้า -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-gavel"></i>
+            </div>
+            <div class="section-title-container">
+              <div class="section-number">หัวข้อที่ 1</div>
+              <h2 class="section-title">โทษของบุหรี่ไฟฟ้า</h2>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-heartbeat"></i>
+              โทษต่อสุขภาพร่างกาย
+            </h3>
+            <div class="card-content">
+              <ul>
+                <li>โรคระบบทางเดินหายใจ: ปอดอุดกั้นเรื้อรัง หอบหืด มะเร็งปอด</li>
+                <li>โรคหัวใจและหลอดเลือด: หัวใจวาย หัวใจเต้นผิดจังหวะ</li>
+                <li>ความเสียหายต่อสมอง: ลดความจำ สมาธิสั้นลง เสี่ยงโรคอัลไซเมอร์</li>
+                <li>ความเสียหายต่อช่องปาก: โรคเหงือก มะเร็งช่องปาก ฟันผุ</li>
+                <li>ระบบภูมิคุ้มกันอ่อนแอลง: ติดเชื้อง่าย ฟื้นตัวช้า</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-brain"></i>
+              โทษต่อสุขภาพจิตใจ
+            </h3>
+            <div class="card-content">
+              <ul>
+                <li>การเสพติด: นิโคตินทำให้เกิดการพึ่งพาทางจิตใจ</li>
+                <li>ความวิตกกังวล: อาการวิตกกังวลและซึมเศร้าเพิ่มขึ้น</li>
+                <li>สมาธิลดลง: ส่งผลต่อการเรียนและการทำงาน</li>
+                <li>พฤติกรรมเสี่ยง: เพิ่มความเสี่ยงของการใช้ยาเสพติดชนิดอื่น</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-users"></i>
+              โทษต่อสังคม
+            </h3>
+            <div class="card-content">
+              <ul>
+                <li>ค่าใช้จ่ายสูง: สร้างภาระทางการเงินให้ตัวเองและครอบครัว</li>
+                <li>ผลกระทบต่อครอบครัว: ความสัมพันธ์เสีย ปัญหาครอบครัว</li>
+                <li>สร้างภาพลักษณ์ที่ไม่ดี: การสูบบุหรี่ไฟฟ้าในที่สาธารณะ</li>
+                <li>อันตรายต่อผู้อื่น: ไอน้ำมันที่เป็นพิษต่อผู้อยู่ใกล้เคียง</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Section 2: ความหมายโทษของบุหรี่ไฟฟ้า -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <div class="section-title-container">
+              <div class="section-number">หัวข้อที่ 2</div>
+              <h2 class="section-title">ความหมายโทษของบุหรี่ไฟฟ้า</h2>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-exclamation-circle"></i>
+              ความหมายทางกฎหมาย
+            </h3>
+            <div class="card-content">
+              <p><strong>กฎหมายควบคุมผลิตภัณฑ์ยาสูบ 2560:</strong></p>
+              <ul>
+                <li>โทษจำคุกไม่เกิน 3 เดือน หรือปรับไม่เกิน 30,000 บาท</li>
+                <li>สำหรับผู้เสพติด: บำบัดฟื้นฟูตามพระราชบัญญัติ</li>
+                <li>สำหรับผู้จำหน่ายโดยไม่ได้รับอนุญาต: โทษจำคุก 1-10 ปี</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-heart-broken"></i>
+              ความหมายทางสุขภาพ
+            </h3>
+            <div class="card-content">
+              <p><strong>ความเสียหายที่ไม่สามารถซ่อมแซมได้:</strong></p>
+              <ul>
+                <li>การทำลายเซลล์ปอดอย่างถาวร</li>
+                <li>ความเสียหายต่อ DNA ที่ส่งผ่านไปยังลูกหลาน</li>
+                <li>การลดอายุขัยของร่างกายถึง 10-15 ปี</li>
+                <li>คุณภาพชีวิตที่ลดลงอย่างกะทันหัน</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-coins"></i>
+              ความหมายทางเศรษฐกิจ
+            </h3>
+            <div class="card-content">
+              <p><strong>ต้นทุนที่แฝงอยู่:</strong></p>
+              <ul>
+                <li>ค่ารักษาพยาบาลระยะยาว: 500,000-2,000,000 บาท</li>
+                <li>ค่าสูบบุหรี่ไฟฟ้า: 5,000-15,000 บาทต่อเดือน</li>
+                <li>ค่าสูญเสียโอกาสในการทำงานและการเรียน</li>
+                <li>ภาระทางการเงินต่อครอบครัวและสังคม</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Section 3: การปฏิเสธ -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-hand-paper"></i>
+            </div>
+            <div class="section-title-container">
+              <div class="section-number">หัวข้อที่ 3</div>
+              <h2 class="section-title">การปฏิเสธ</h2>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-user-friends"></i>
+              การปฏิเสธจากเพื่อน
+            </h3>
+            <div class="card-content">
+              <p><strong>วิธีการปฏิเสธอย่างมั่นใจ:</strong></p>
+              <ul>
+                <li>"ขอบคุณนะ แต่ฉันไม่สนใจ"</li>
+                <li>"ฉันดูแลสุขภาพของตัวเองมากกว่านี้"</li>
+                <li>"บุหรี่ไฟฟ้าอันตรายกว่าที่คิด ฉันไม่เอา"</li>
+                <li>"ถ้าเป็นเพื่อนจริง อยากให้คุณหยุดด้วยกัน"</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-bullhorn"></i>
+              การปฏิเสธจากการโฆษณา
+            </h3>
+            <div class="card-content">
+              <p><strong>การรับรู้ถึงการล่อลวง:</strong></p>
+              <ul>
+                <li>สีสันและรสชาติที่น่าดึงดูดเป็นกลยุทธ์การตลาด</li>
+                <li>การสื่อว่า "ปลอดภัยกว่าบุหรี่" เป็นข้อมูลเท็จ</li>
+                <li>การใช้คนดังเพื่อสร้างภาพลักษณ์ที่ดึงดูด</li>
+                <li>การตระหนักว่าทุกครั้งที่เห็นโฆษณาคือการถูกหลอกลวง</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-shield-alt"></i>
+              การสร้างเกราะป้องกันตัวเอง
+            </h3>
+            <div class="card-content">
+              <p><strong>การเสริมสร้างภูมิคุ้มกัน:</strong></p>
+              <ul>
+                <li>ศึกษาข้อมูลเกี่ยวกับอันตรายของบุหรี่ไฟฟ้า</li>
+                <li>หากิจกรรมทางเลือกที่ดีต่อสุขภาพ</li>
+                <li>อยู่ร่วมกับกลุ่มเพื่อนที่ไม่สูบบุหรี่</li>
+                <li>ปรึกษาผู้ใหญ่หรือผู้เชี่ยวชาญเมื่อต้องการความช่วยเหลือ</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Section 4: การหลีกเลี่ยงจากบุหรี่ไฟฟ้า -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-route"></i>
+            </div>
+            <div class="section-title-container">
+              <div class="section-number">หัวข้อที่ 4</div>
+              <h2 class="section-title">การหลีกเลี่ยงจากบุหรี่ไฟฟ้า</h2>
+            </div>
+          </div>
+          
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-number">1</div>
+              <div class="step-icon">
+                <i class="fas fa-eye"></i>
+              </div>
+              <h3 class="step-title">รับรู้</h3>
+              <p class="step-desc">ศึกษาและทำความเข้าใจถึงอันตรายของบุหรี่ไฟฟ้าอย่างแท้จริง</p>
+            </div>
+            
+            <div class="step-card">
+              <div class="step-number">2</div>
+              <div class="step-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3 class="step-title">เลือกเพื่อน</h3>
+              <p class="step-desc">อยู่ร่วมกับเพื่อนที่ไม่สูบบุหรี่และสนับสนุนการใช้ชีวิตที่ดี</p>
+            </div>
+            
+            <div class="step-card">
+              <div class="step-number">3</div>
+              <div class="step-icon">
+                <i class="fas fa-running"></i>
+              </div>
+              <h3 class="step-title">หากิจกรรม</h3>
+              <p class="step-desc">ทำกิจกรรมออกกำลังกายและงานอดิเรกที่ทำให้มีความสุข</p>
+            </div>
+            
+            <div class="step-card">
+              <div class="step-number">4</div>
+              <div class="step-icon">
+                <i class="fas fa-comments"></i>
+              </div>
+              <h3 class="step-title">พูดคุย</h3>
+              <p class="step-desc">ปรึกษาครู ผู้ปกครอง หรือผู้เชี่ยวชาญเมื่อต้องการคำแนะนำ</p>
+            </div>
+          </div>
+          
+          <div class="content-card">
+            <h3 class="card-title">
+              <i class="fas fa-map-marked-alt"></i>
+              กลยุทธ์การหลีกเลี่ยงในสถานการณ์ต่างๆ
+            </h3>
+            <div class="card-content">
+              <p><strong>ที่โรงเรียน:</strong></p>
+              <ul>
+                <li>รายงานพฤติกรรมสงสัยให้ครูที่ไว้วางใจ</li>
+                <li>เข้าร่วมชุมนุมต่อต้านบุหรี่ไฟฟ้า</li>
+                <li>สร้างกลุ่มนักเรียนปลอดบุหรี่</li>
+              </ul>
+              
+              <p><strong>ในสังคม:</strong></p>
+              <ul>
+                <li>เดินออกจากสถานที่ที่มีคนสูบบุหรี่ไฟฟ้า</li>
+                <li>ปฏิเสธอย่างสุภาพเมื่อมีคนเชิญ</li>
+                <li>แจ้งเจ้าหน้าที่เมื่อพบการขายให้เยาวชน</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Section 5: สารที่มีในบุหรี่ไฟฟ้า (Full Width) -->
+      <div class="section full-width" style="grid-column: span 2;">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="section-title-container">
+            <div class="section-number">หัวข้อที่ 5</div>
+            <h2 class="section-title">สารที่มีในบุหรี่ไฟฟ้า</h2>
+          </div>
+        </div>
+        
+        <div class="chemical-grid">
+          <div class="chemical-card">
+            <div class="chemical-icon">
+              <i class="fas fa-smoking"></i>
+            </div>
+            <h3 class="chemical-name">นิโคติน</h3>
+            <p class="chemical-desc">สารเสพติดที่ทำให้เกิดการพึ่งพา สูงกว่าบุหรี่ธรรมดา 5-10 เท่า</p>
+          </div>
+          
+          <div class="chemical-card">
+            <div class="chemical-icon">
+              <i class="fas fa-radiation"></i>
+            </div>
+            <h3 class="chemical-name">ฟอร์มาลดีไฮด์</h3>
+            <p class="chemical-desc">สารก่อมะเร็ง ใช้ในการศพ ส่งผลต่อระบบทางเดินหายใจ</p>
+          </div>
+          
+          <div class="chemical-card">
+            <div class="chemical-icon">
+              <i class="fas fa-burn"></i>
+            </div>
+            <h3 class="chemical-name">อะซีโตน</h3>
+            <p class="chemical-desc">สารละลายเล็ก ใช้ในน้ำยาเปลี่ยนสีเล็บ ทำลายระบบประสาท</p>
+          </div>
+          
+          <div class="chemical-card">
+            <div class="chemical-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <h3 class="chemical-name">โทลูอีน</h3>
+            <p class="chemical-desc">สารที่พบในน้ำมันรถยนต์ ส่งผลต่อสมองและระบบประสาท</p>
+          </div>
+          
+          <div class="chemical-card">
+            <div class="chemical-icon">
+              <i class="fas fa-battery-full"></i>
+            </div>
+            <h3 class="chemical-name">โลหะหนัก</h3>
+            <p class="chemical-desc">ตะกั่ว แคดเมียม นิกเกิล สะสมในร่างกายและส่งผลต่ออวัยวะต่างๆ</p>
+          </div>
+          
+          <div class="chemical-card">
+            <div class="chemical-icon">
+              <i class="fas fa-vial"></i>
+            </div>
+            <h3 class="chemical-name">ไดอะเซทิล</h3>
+            <p class="chemical-desc">สารที่ใช้ในของเล่นเด็ก ส่งผลต่อการพัฒนาของทารตในครรภ์</p>
+          </div>
+        </div>
+        
+        <div class="warning-banner">
+          <h3 class="warning-title">คำเตือนจากองค์การอนามัยโลก</h3>
+          <p class="warning-text">
+            "บุหรี่ไฟฟ้าไม่ปลอดภัย! มีสารเคมีอันตรายกว่า 7,000 ชนิด และสารก่อมะเร็งอย่างน้อย 69 ชนิด"
+          </p>
+        </div>
+      </div>
+      
+      <div class="decoration-circle circle-3"></div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="poster-footer">
+      <h3 class="footer-title">หยุดสูบบุหรี่ไฟฟ้า เริ่มต้นชีวิตใหม่วันนี้</h3>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>สายด่วน 1168</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          <span>www.quit42day.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-hospital"></i>
+          <span>โรงพยาบาลใกล้บ้าน</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-comments"></i>
+          <span>Line: @quitsmoking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
